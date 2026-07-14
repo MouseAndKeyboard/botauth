@@ -1,0 +1,12 @@
+{
+  "name": "@botauth/demo-agent",
+  "version": "0.0.1",
+  "type": "module",
+  "dependencies": {
+    "@botauth/protocol": "workspace:*",
+    "@botauth/client": "workspace:*"
+  },
+  "scripts": {
+    "start": "tsx src/main.ts"
+  }
+}

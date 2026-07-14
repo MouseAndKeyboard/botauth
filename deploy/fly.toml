@@ -1,0 +1,22 @@
+# fly launch --copy-config --name botauth-broker   (then set secrets below)
+app = "botauth-broker"
+primary_region = "syd"
+
+[build]
+  dockerfile = "../Dockerfile"
+
+[env]
+  PORT = "8080"
+  DB_PATH = "/data/botauth.db"
+  TENANT = "tnt_prod"
+  # ISSUER, WALLET_ORIGIN, ADMIN_KEY set via:  fly secrets set ISSUER=https://botauth-broker.fly.dev ADMIN_KEY=... WALLET_ORIGIN=...
+
+[[mounts]]
+  source = "botauth_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  min_machines_running = 1

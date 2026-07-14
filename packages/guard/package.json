@@ -1,0 +1,12 @@
+{
+  "name": "@botauth/guard",
+  "version": "0.0.1",
+  "type": "module",
+  "exports": { ".": { "types": "./src/index.ts", "default": "./src/index.ts" } },
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": {
+    "@botauth/protocol": "workspace:*",
+    "hono": "^4.6.14",
+    "jose": "^5.9.6"
+  }
+}

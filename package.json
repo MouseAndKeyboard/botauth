@@ -1,0 +1,38 @@
+{
+  "name": "botauth",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.3.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter=./packages/* build",
+    "typecheck": "pnpm -r --no-bail exec tsc --noEmit",
+    "test": "tsx scripts/test-vectors.ts",
+    "e2e": "tsx scripts/e2e.ts",
+    "demo": "tsx apps/demo-resource/src/server.ts",
+    "wallet": "pnpm --filter @botauth/wallet dev",
+    "persist": "tsx scripts/persistence-test.ts",
+    "gateway-test": "tsx scripts/gateway-test.ts",
+    "test:all": "tsx scripts/test-vectors.ts && tsx scripts/e2e.ts && tsx scripts/persistence-test.ts && tsx scripts/gateway-test.ts",
+    "provision": "tsx scripts/provision.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "@types/node": "^22.10.5",
+    "@botauth/protocol": "workspace:*",
+    "@botauth/kernel": "workspace:*",
+    "@botauth/broker": "workspace:*",
+    "@botauth/guard": "workspace:*",
+    "@botauth/client": "workspace:*",
+    "@botauth/testkit": "workspace:*",
+    "hono": "^4.6.14",
+    "@hono/node-server": "^1.13.7",
+    "@botauth/demo-resource": "workspace:*",
+    "jose": "^5.9.6",
+    "@botauth/gateway": "workspace:*"
+  }
+}
